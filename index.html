@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConservationBench · Vision Language Models Cannot Reason About Physical Transformation</title>
+  <meta name="description" content="Explore four paired experiments and compare 112 vision language models on physical conservation. An ICML 2026 study by Luo, Li, Wang and colleagues.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="ConservationBench · ICML 2026">
+  <meta property="og:description" content="Can vision language models tell when physical quantities change? Try the paired experiments and explore results from 112 models.">
+  <meta property="og:image" content="https://grow-ai-like-a-child.github.io/ConservationBench/pour.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grow-ai-like-a-child.github.io/ConservationBench/">
+  <link rel="canonical" href="https://grow-ai-like-a-child.github.io/ConservationBench/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="results.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.4-1.33-1.77-1.33-1.77-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.18 0 0 1.01-.33 3.3 1.23a11.47 11.47 0 0 1 6.01 0c2.29-1.56 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.18a4.67 4.67 0 0 1 1.23 3.23c0 4.61-2.8 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.33c0 .32.21.7.83.58A12 12 0 0 0 12 .3Z"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13ZM9 15q0 2 2 3"/></symbol>
+    <symbol id="number" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4" cy="7" r="2.5"/><circle cx="12" cy="7" r="2.5"/><circle cx="20" cy="7" r="2.5"/><circle cx="4" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="20" cy="17" r="2.5"/></g></symbol>
+    <symbol id="length" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3"/></symbol>
+    <symbol id="size" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="mark.svg" width="35" height="31" alt="">ConservationBench</a>
+      <div class="links"><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+      <a class="repo" href="https://github.com/grow-ai-like-a-child/ConservationBench"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div class="intro">
+        <a class="conference mono" href="https://proceedings.mlr.press/v306/luo26n.html">ICML 2026 <span></span> Seoul, South Korea</a>
+        <h1>Vision Language Models<br> Cannot Reason About<br> <em>Physical Transformation</em></h1>
+        <div class="authors" aria-label="Authors">
+          <span title="University of Michigan">Dezhi Luo<sup>1*</sup></span>
+          <span title="University of California San Diego">Yijiang Li<sup>2*</sup></span>
+          <span title="University of California Berkeley">Maijunxian Wang<sup>3</sup></span>
+          <span title="Johns Hopkins University">Tianwei Zhao<sup>4</sup></span>
+          <span title="Georgia Institute of Technology">Bingyang Wang<sup>5</sup></span>
+          <span title="University of Toronto">Siheng Wang<sup>6</sup></span>
+          <span title="Columbia University">Pinyuan Feng<sup>7</sup></span>
+          <span title="Auburn University">Pooyan Rahmanzadehgervi<sup>8</sup></span>
+          <span title="University of Michigan">Ziqiao Ma<sup>1</sup></span>
+          <span title="Carnegie Mellon University">Hokin Deng<sup>9</sup></span>
+        </div>
+        <div class="credits">
+          <span>* Equal contribution</span>
+          <details>
+            <summary>Affiliations <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <ol><li><sup>1</sup>University of Michigan</li><li><sup>2</sup>University of California San Diego</li><li><sup>3</sup>University of California Berkeley</li><li><sup>4</sup>Johns Hopkins University</li><li><sup>5</sup>Georgia Institute of Technology</li><li><sup>6</sup>University of Toronto</li><li><sup>7</sup>Columbia University</li><li><sup>8</sup>Auburn University</li><li><sup>9</sup>Carnegie Mellon University</li></ol>
+          </details>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://arxiv.org/pdf/2603.07109"><svg class="icon" aria-hidden="true"><use href="#document"/></svg> Read paper <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="btn" href="https://arxiv.org/abs/2603.07109">arXiv <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <button type="button" class="btn copy" data-copy><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span>Copy BibTeX</span></button>
+        </div>
+      </div>
+      <img class="cover" width="1254" height="1254" fetchpriority="high" src="pour.webp" alt="An illustration of blue liquid pouring from a wide beaker into a narrower one.">
+    </div>
+    <div class="wrap">
+      <dl class="stats">
+        <div><dt>Physical properties</dt><dd>4</dd></div>
+        <div><dt>Real-world videos</dt><dd>384</dd></div>
+        <div><dt>Questions</dt><dd>23,040</dd></div>
+        <div><dt>Models evaluated</dt><dd>112</dd></div>
+      </dl>
+    </div>
+
+    <section class="wrap section" id="benchmark">
+      <div class="kicker mono">01 / The benchmark</div>
+      <div class="heading">
+        <h2>What stays the same?</h2>
+        <p>Pour water into a narrower glass and the level rises. Did the amount change? We paired each of 192 transformations with a control in which the quantity really did change.</p>
+      </div>
+      <noscript>Enable JavaScript for interactive examples and results, or <a href="https://arxiv.org/pdf/2603.07109">see Figure 1 and Tables 5–6 in the paper</a>.</noscript>
+      <div id="quiz" hidden>
+        <div class="domains" role="group" aria-label="Choose a physical property">
+          <button data-domain="volume" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#volume"/></svg> Volume</button>
+          <button data-domain="number" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#number"/></svg> Number</button>
+          <button data-domain="length" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#length"/></svg> Length</button>
+          <button data-domain="size" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#size"/></svg> Size</button>
+        </div>
+        <h3 id="question"></h3>
+        <div id="sequences" role="group" aria-labelledby="question"></div>
+        <div class="reply">
+          <p role="status" id="feedback"></p>
+          <button class="text-link" id="next">Next pair <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <p class="note">Examples adapted from <a href="https://arxiv.org/pdf/2603.07109#page=2">Figure 1</a>. Select a frame to enlarge it. The study presented one sequence at a time with three answer choices.</p>
+      </div>
+      <details class="protocol">
+        <summary>How the study produced 23,040 questions <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <p>Each property has 48 pairs of videos. For each video, we tested three ways of selecting frames (uniform, human and model selection), five frame counts (3, 5, 7, 9 and 16) and four prompt styles. That gives 60 versions of each question across 384 videos.</p>
+        <p>More frames and more detailed prompts did little to close the gap. In tests with empty images, many models still favored the answer that the quantity stayed the same.</p>
+      </details>
+    </section>
+
+    <section id="results" class="wrap section">
+      <div class="kicker mono">02 / Results</div>
+      <div class="heading">
+        <h2>Getting both right</h2>
+        <p>The best model scored <strong>69.11%</strong> on individual questions. When it had to get both halves of a pair right, its score fell to <strong>41.20%</strong>. For 82 of the 112 models, that paired score was below 10%.</p>
+      </div>
+      <div id="comparison">
+        <h3>Accuracy on matched pairs</h3>
+        <div class="bar"><span>Human baseline</span><div><i style="width:96.72%"></i></div><b>96.72%</b></div>
+        <div class="bar model"><span>Gemini 2.5 Pro</span><div><i style="width:41.2%"></i></div><b>41.20%</b></div>
+        <p class="note">Six participants answered a subset of 864 questions. Their average accuracy on individual questions was 98.35%.</p>
+      </div>
+      <p class="finding"><strong>Why test both?</strong> A model that always answers “the same” gets every conserving question right and misses every control. InternVL-3.5-1B-MPO came close to that pattern, scoring 96.39% when the quantity stayed the same and just 2.46% when it changed.</p>
+      <div id="leaderboard" hidden>
+        <div class="table-top">
+          <h3>All model results</h3>
+          <label><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="Find a model" aria-label="Find a model" id="filter"></label>
+        </div>
+        <div class="mobile-sort">
+          <label for="metric">Sort by</label>
+          <select id="metric">
+            <option value="0">Model</option>
+            <option value="1">Conserving</option>
+            <option value="2">Control</option>
+            <option value="3" selected>Average</option>
+            <option value="4">Strict pair</option>
+          </select>
+          <button id="order" aria-label="Sort ascending">↓</button>
+        </div>
+        <div class="scroll" role="region" aria-label="Sortable model results">
+          <table>
+            <caption class="sr">Model scores in percent. Select a column to sort.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col"><button data-sort="0">Model<span aria-hidden="true"></span></button></th>
+                <th scope="col"><button data-sort="1">Conserving<span aria-hidden="true"></span></button></th>
+                <th scope="col"><button data-sort="2">Control<span aria-hidden="true"></span></button></th>
+                <th scope="col"><button data-sort="3">Average<span aria-hidden="true"></span></button></th>
+                <th scope="col"><button data-sort="4">Strict pair<span aria-hidden="true"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <div class="pager"><span id="count" role="status"></span><button id="prev-page" aria-label="Previous results"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><button id="next-page" aria-label="Next results"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        <p class="note">All values are percentages from <a href="https://arxiv.org/pdf/2603.07109#page=20">Tables 5 and 6</a>. Rank follows the paper’s average score. “Control” measures accuracy when the quantity changes. “Strict pair” requires two correct answers in a matched pair.</p>
+      </div>
+    </section>
+
+    <section id="citation" class="wrap section">
+      <div class="kicker mono">03 / Citation</div>
+      <div class="cite-heading">
+        <h2>Cite the paper</h2>
+        <div class="actions">
+          <a class="text-link" href="citation.bib" download>Download .bib</a>
+          <button class="btn copy" data-copy><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span>Copy BibTeX</span></button>
+        </div>
+      </div>
+      <pre><code id="bib">@InProceedings{pmlr-v306-luo26n,
+  title     = {Vision Language Models Cannot Reason About Physical Transformation},
+  author    = {Luo, Dezhi and Li, Yijiang and Wang, Maijunxian and Zhao, Tianwei and
+               Wang, Bingyang and Wang, Siheng and Feng, Pinyuan and
+               Rahmanzadehgervi, Pooyan and Ma, Ziqiao and Deng, Hokin},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {82516--82544},
+  year      = {2026},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v306/luo26n.html}
+}</code></pre>
+      <p class="note">Proceedings of the 43rd International Conference on Machine Learning, <a href="https://proceedings.mlr.press/v306/luo26n.html">PMLR 306</a>, pp. 82516–82544, 2026.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/grow-ai-like-a-child">Growing AI Like a Child <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><span>Dataset release pending</span><a href="#top">Back to top ↑</a></footer>
+
+  <dialog aria-label="Enlarged example frame">
+    <form method="dialog"><button aria-label="Close frame"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+    <img id="large" alt="">
+    <div class="dialog-bar"><button id="back" aria-label="Previous frame"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><span id="frame-label" aria-live="polite"></span><button id="forward" aria-label="Next frame"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+  </dialog>
+  <div id="notice" role="status" class="sr"></div>
+</body>
+</html>
