@@ -14,7 +14,25 @@ Open `index.html` in a browser, or run `python3 -m http.server 8000 --bind 127.0
 
 - The interactive examples use the published illustrations in Figure 1. The questions are adapted for the website and the explanations follow Appendix B. These illustrations are separate from the evaluation inputs.
 - The searchable results reproduce the reported percentages in Tables 5 and 6, including the separately sampled human baseline. The scores come from the paper's full study.
-- The benchmark dataset is pending release. This repository contains the project website only.
+- Four illustrations cycle every five seconds. Select a property to pause on it. Reduced motion disables automatic playback by default. The AI-generated illustrations are separate from the published Figure 1 examples.
+- [Findings](https://grow-ai-like-a-child.github.io/ConservationBench/#findings) link to the corresponding experiments in §§4.3–4.7 of the paper.
+- The [Hugging Face paper page](https://huggingface.co/papers/2603.07109) is available. The dataset is pending release. The full model evaluation pipeline is outside the scope of this site.
+
+## Charts
+
+`charts.js` renders all plots with SVG and HTML. [Figure 2](https://arxiv.org/html/2603.07109v2#S3.F2) uses `results.js` for the linked bars and scatter plot. The linear fit excludes the human baseline. The website includes all models in the bar chart with six per page.
+
+The smaller charts use the transition percentages from Figure 3, main-effect p-values in §4.4, R² from Figure 5, correlations and sample sizes from Figure 6, and the control counts from Figure 16. The confidence and attention distributions can be inspected in Appendix O. No per-trial values are estimated from the plots.
+
+## Reproduce the summary statistics
+
+Use the [in-browser calculator](https://grow-ai-like-a-child.github.io/ConservationBench/#reproduce) or run [reproduce.py](reproduce.py) with Python 3.10 or newer. The script uses the standard library and reads Tables 5 and 6 directly from [arXiv v2](https://arxiv.org/html/2603.07109v2#A8). To run offline, pass a saved copy of that HTML page as the first argument.
+
+```sh
+python3 reproduce.py
+```
+
+The script checks all 113 rows against `results.js` when run in this checkout. The human baseline is reported separately. Of the 112 models, 82 scored below 10% on matched pairs. Pearson’s r between conserving and control accuracy rounds to −0.510. These calculations use published percentages. Full inference requires the original benchmark inputs.
 
 ## Citation
 
@@ -23,3 +41,4 @@ See [the BibTeX file](citation.bib) or the [PMLR record](https://proceedings.mlr
 ## Activity
 
 - 2026-12-16 — Initial project page with four paired examples, model results and citation tools.
+- 2026-12-16 — Added the illustration carousel, interactive results and diagnostics, linked findings, Hugging Face paper link and reproducible summary statistics.

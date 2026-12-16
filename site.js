@@ -2,6 +2,44 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
+
+function setupGallery() {
+  const images = all(".art img");
+  const controls = all("[data-slide]");
+  const playback = $("#autoplay");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let index = images.findIndex(image => image.getAttribute("aria-hidden") === "false");
+  let playing = !motion.matches;
+  let timer;
+
+  function show(next) {
+    index = next;
+    images.forEach((image, i) => {
+      image.setAttribute("aria-hidden", i !== next);
+      controls[i].setAttribute("aria-pressed", i === next);
+    });
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (playing && !document.hidden) {
+      timer = setInterval(() => show((index + 1) % images.length), 5000);
+    }
+    playback.setAttribute("aria-label", playing ? "Pause rotation" : "Start rotation");
+    playback.querySelector("path").setAttribute("d", playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M6 3v18l15-9z");
+  }
+  controls.forEach((button, i) => button.onclick = () => {
+    playing = false;
+    show(i);
+    schedule();
+  });
+  playback.onclick = () => { playing = !playing; schedule(); };
+  motion.addEventListener("change", () => { if (motion.matches) { playing = false; schedule(); } });
+  document.addEventListener("visibilitychange", schedule);
+  $(".slides").hidden = false;
+  schedule();
+}
+setupGallery();
+
 const examples = {
   volume: {
     question: "In which sequence does all the liquid reach the second glass?",
@@ -153,6 +191,31 @@ all("[data-copy]").forEach(button => {
 });
 
 const models = publishedScores.slice(1).map((row,i) => ({rank:i+1,row}));
+
+// Both the scatter plot and the reproduction panel use the full table.
+function modelFit() {
+  const mean = col => models.reduce((sum,{row}) => sum + row[col],0) / models.length;
+  const x = mean(1), y = mean(2);
+  let xx = 0, yy = 0, xy = 0;
+  for (const {row} of models) {
+    xx += (row[1]-x)**2;
+    yy += (row[2]-y)**2;
+    xy += (row[1]-x) * (row[2]-y);
+  }
+  return {r: xy / Math.sqrt(xx * yy), slope: xy / xx, intercept: y - x * xy / xx};
+}
+$("#calculate").hidden = false;
+$("#calculate").onclick = () => {
+  const best = models.reduce((a,b) => a.row[3] >= b.row[3] ? a : b).row;
+  const below = models.filter(({row}) => row[4] < 10).length;
+  const {r} = modelFit();
+  $("#computed").textContent = [
+    best[0] + " leads at " + best[3].toFixed(2) + "% average accuracy.",
+    below + "/" + models.length + " models (" + (below/models.length*100).toFixed(1) + "%) scored below 10% on pairs.",
+    "Conserving vs. control accuracy · Pearson r = " + r.toFixed(3)
+  ].join("\n");
+};
+
 const size = 10;
 let sortBy = 3, descending = true, page = 0;
 const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g, "");

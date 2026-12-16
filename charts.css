@@ -1,0 +1,97 @@
+.main-plots {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%;
+  background:#f0f2fa; padding:clamp(20px,2.5vw,36px); border-radius:9px;
+  font-variant-numeric:tabular-nums;
+}
+.main-plots figure { min-width:0; margin:0; display:flex; flex-direction:column }
+.main-plots h3 { font-size:clamp(19px,1.6vw,23px) }
+.plot-tools { display:flex; align-items:center; min-height:36px; margin:14px 0 17px; gap:15px; font-size:13px }
+.main-plots select { appearance:auto; font:inherit; max-width:100%; color:var(--ink); border:1px solid #c5cad9; border-radius:5px; padding:7px; background:#fff }
+#rank-by { margin-left:auto }
+.key { display:inline-flex; align-items:center; gap:6px }
+.key::before { background:var(--blue); content:""; display:inline-block; width:14px; height:6px; border-radius:1px }
+.strict-key::before { background:#167c77 }
+.dot-key::before,.human-key::before { width:9px; height:9px; border-radius:50%; background:#687ae7 }
+.human-key::before { background:#be4924 }
+.fit-key::before { height:2px; background:#19235b; width:16px }
+#rank-chart { flex:1; min-height:340px }
+.rank-item {
+  display:grid; width:100%; text-align:left; grid-template-columns:minmax(0,1fr) auto auto;
+  column-gap:13px; row-gap:5px; padding:7px 9px; border-radius:5px; font-size:13px; line-height:1.35;
+}
+.rank-item[aria-pressed=true],.rank-item:hover { background:#fff }
+.rank-item[aria-pressed=true] .model-name { font-weight:600; color:var(--blue) }
+.rank-item b { font-weight:500; color:var(--blue) }
+.rank-item b+b { color:#11625d }
+.model-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.tracks { grid-column:1/-1; display:grid; gap:2px; background:linear-gradient(#dfe2ef 0 5px, transparent 5px 7px, #dfe2ef 7px) }
+.tracks i { height:5px; background:var(--blue) }
+.tracks i+i { background:#167c77 }
+.main-plots .pager { padding:12px 0 0; margin:5px 0 0; border-top:1px solid #ced2df; font-size:13px }
+.main-plots .pager button { background:white; border:1px solid #c5cad9 }
+#bars-prev .icon { transform:rotate(180deg) }
+#scatter { width:100%; margin:auto 0 }
+#scatter svg { display:block; width:100%; overflow:visible }
+#scatter text { fill:#505565; font:12px "Helvetica Neue",Arial,sans-serif }
+#scatter .axis { font-weight:500; fill:#262b3b }
+#scatter .grid { stroke:#daddeb }
+#scatter .equal { stroke:#868ba0; stroke-dasharray:5 4; stroke-width:1.3 }
+#scatter .fit { stroke:#19235b; stroke-width:2 }
+.point { cursor:pointer; fill:#4257dc; fill-opacity:.72; stroke:white; stroke-width:1 }
+.point.human { fill:#be4924; fill-opacity:1 }
+.point:hover { stroke:var(--ink); fill-opacity:1 }
+#highlight { fill:none; stroke:var(--ink); stroke-width:1.8; pointer-events:none }
+.readout { margin-top:15px; font-size:14px }
+.readout select { width:100% }
+.readout output { display:block; margin-top:6px; color:#454952; font-size:13px }
+.plot-caption { margin:14px 0 25px }
+#bias-example { color:var(--blue); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px }
+.mini { margin-top:20px; font-size:14px; font-variant-numeric:tabular-nums }
+.studies article > div:last-child { align-self:center }
+.mini h4,.matrix caption { margin:0 0 9px; font-size:14px; font-weight:500; line-height:1.4; text-align:left }
+.mini p { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.5 }
+.switch { display:flex; align-items:center; gap:18px; margin-bottom:14px }
+.switch button { border-bottom:2px solid transparent; padding:4px 0 }
+.switch button[aria-pressed=true] { border-color:var(--blue); color:var(--blue) }
+#matrix caption { position:absolute; clip-path:inset(50%); height:1px; width:1px; overflow:hidden }
+.matrix { border-collapse:separate; border-spacing:3px; font-size:14px; white-space:normal; table-layout:fixed }
+.matrix thead { display:table-header-group }
+.matrix tbody { display:table-row-group }
+.matrix th,.matrix td { background:none; border:none; text-align:center; padding:7px 2px; font-size:13px; color:var(--ink); line-height:1.35 }
+.matrix td { background:#eceef5; border-radius:3px; font-size:14px }
+.matrix th:first-child { text-align:left }
+.matrix td.significant { color:#fff; background:var(--blue) }
+.measure { display:grid; grid-template-columns:124px minmax(0,1fr) 48px; gap:10px; align-items:center; margin:6px 0; font-size:14px }
+.measure:has(small) { grid-template-columns:124px minmax(0,1fr) 36px 40px }
+.measure b,.measure small { font-weight:500; text-align:right }
+.measure small { font-size:12px; color:var(--muted) }
+.measure i { display:block; height:10px; background:#e2e5f0 }
+.measure i i { background:var(--blue) }
+@media(max-width:935px) {
+  .main-plots { grid-template-columns:minmax(0,1fr); gap:32px }
+  .main-plots figure { width:100%; max-width:620px; margin:auto }
+  .main-plots select { font-size:14px }
+  .matrix { display:table }
+  .mini { max-width:530px }
+}
+@media(max-width:560px) {
+  #rank-chart { min-height:331px }
+  .main-plots { padding:19px 13px }
+  .plot-tools { font-size:12px; gap:10px; flex-wrap:wrap; margin:10px 0 14px }
+  #rank-by { font-size:12px; padding:6px 3px }
+  .key { gap:4px }
+  .key::before { width:10px }
+  .rank-item { font-size:12px; column-gap:8px; padding-inline:4px }
+  .readout output { font-size:12px }
+  .measure { font-size:13px }
+  .measure:has(small) { grid-template-columns:105px minmax(0,1fr) 30px 33px; gap:6px }
+  .matrix td { font-size:13px }
+  .matrix th { font-size:12px }
+}
+@media(max-width:355px) {
+  .plot-tools { gap:8px 11px }
+  #rank-by { margin-left:0 }
+  .main-plots .pager { gap:6px }
+  .main-plots .pager button { width:32px; height:32px }
+  .rank-item { font-size:11px }
+}

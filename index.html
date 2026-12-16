@@ -14,8 +14,10 @@
   <link rel="canonical" href="https://grow-ai-like-a-child.github.io/ConservationBench/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="charts.css">
   <script defer src="results.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="charts.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +39,7 @@
   <header>
     <nav class="wrap" aria-label="Main">
       <a class="brand" href="#top"><img src="mark.svg" width="35" height="31" alt="">ConservationBench</a>
-      <div class="links"><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+      <div class="links"><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#citation">Citation</a></div>
       <a class="repo" href="https://github.com/grow-ai-like-a-child/ConservationBench"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </nav>
   </header>
@@ -70,8 +72,28 @@
           <a class="btn" href="https://arxiv.org/abs/2603.07109">arXiv <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           <button type="button" class="btn copy" data-copy><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span>Copy BibTeX</span></button>
         </div>
+        <div class="resources">
+          <a href="https://huggingface.co/papers/2603.07109">Hugging Face Papers <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#reproduce">Data &amp; reproduction <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <img class="cover" width="1254" height="1254" fetchpriority="high" src="pour.webp" alt="An illustration of blue liquid pouring from a wide beaker into a narrower one.">
+      <div class="gallery" role="group" aria-roledescription="carousel" aria-label="Four conservation tasks">
+        <div class="art">
+          <img width="1254" height="1254" src="number.webp" alt="Two rows of three tokens with different spacing." aria-hidden="true">
+          <img width="1254" height="1254" src="length.webp" alt="Two parallel striped straws with offset ends." aria-hidden="true">
+          <img class="cover" width="1254" height="1254" fetchpriority="high" src="pour.webp" alt="Blue liquid pouring from a wide beaker into a narrower one." aria-hidden="false">
+          <img width="1254" height="1254" src="solid.webp" alt="Modeling clay rolled into a ball and flattened into a disc." aria-hidden="true">
+        </div>
+        <div class="slides" hidden>
+          <button type="button" data-slide="0" aria-pressed="false">Number</button>
+          <button type="button" data-slide="1" aria-pressed="false">Length</button>
+          <button type="button" data-slide="2" aria-pressed="true">Liquid</button>
+          <button type="button" data-slide="3" aria-pressed="false">Solid</button>
+          <button id="autoplay" type="button" aria-label="Pause rotation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
     <div class="wrap">
       <dl class="stats">
@@ -107,7 +129,7 @@
       <details class="protocol">
         <summary>How the study produced 23,040 questions <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
         <p>Each property has 48 pairs of videos. For each video, we tested three ways of selecting frames (uniform, human and model selection), five frame counts (3, 5, 7, 9 and 16) and four prompt styles. That gives 60 versions of each question across 384 videos.</p>
-        <p>More frames and more detailed prompts did little to close the gap. In tests with empty images, many models still favored the answer that the quantity stayed the same.</p>
+        <p class="note"><a href="https://arxiv.org/html/2603.07109v2#S3.SS3">§3.3 · Frame selection and prompts</a> · <a href="https://arxiv.org/html/2603.07109v2#S4.SS1">§4.1 · Evaluation</a></p>
       </details>
     </section>
 
@@ -117,13 +139,40 @@
         <h2>Getting both right</h2>
         <p>The best model scored <strong>69.11%</strong> on individual questions. When it had to get both halves of a pair right, its score fell to <strong>41.20%</strong>. For 82 of the 112 models, that paired score was below 10%.</p>
       </div>
-      <div id="comparison">
-        <h3>Accuracy on matched pairs</h3>
-        <div class="bar"><span>Human baseline</span><div><i style="width:96.72%"></i></div><b>96.72%</b></div>
-        <div class="bar model"><span>Gemini 2.5 Pro</span><div><i style="width:41.2%"></i></div><b>41.20%</b></div>
-        <p class="note">Six participants answered a subset of 864 questions. Their average accuracy on individual questions was 98.35%.</p>
+      <div class="main-plots" hidden>
+        <figure aria-labelledby="pair-title">
+          <h3 id="pair-title">Individual vs. paired accuracy</h3>
+          <div class="plot-tools">
+            <span class="key average-key">Average</span>
+            <span class="key strict-key">Strict pair</span>
+            <select id="rank-by" aria-label="Rank chart by">
+              <option value="3">By average</option>
+              <option value="4">By strict pair</option>
+            </select>
+          </div>
+          <div id="rank-chart"></div>
+          <div class="pager">
+            <span id="rank-range" role="status"></span>
+            <button id="bars-prev" aria-label="Previous models in chart"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button id="bars-next" aria-label="Next models in chart"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </figure>
+        <figure aria-labelledby="scatter-title">
+          <h3 id="scatter-title">Conserving vs. control accuracy</h3>
+          <div class="plot-tools">
+            <span class="key dot-key">112 models</span>
+            <span class="key human-key">Human</span>
+            <span class="key fit-key" id="correlation"></span>
+          </div>
+          <div id="scatter"></div>
+          <div class="readout">
+            <select id="pin-model" aria-label="Highlight a model on both charts"></select>
+            <output id="point-values" for="pin-model" aria-live="polite"></output>
+          </div>
+        </figure>
       </div>
-      <p class="finding"><strong>Why test both?</strong> A model that always answers “the same” gets every conserving question right and misses every control. InternVL-3.5-1B-MPO came close to that pattern, scoring 96.39% when the quantity stayed the same and just 2.46% when it changed.</p>
+      <p class="note plot-caption"><a href="https://arxiv.org/html/2603.07109v2#S3.F2">Figure 2</a> · Select a bar or point to compare scores. The dashed line marks equal accuracy. The fitted line excludes the human baseline. Six participants answered 864 questions with 98.35% average accuracy and 96.72% strict pair accuracy. <a href="https://arxiv.org/html/2603.07109v2#S4.SS2">§4.2</a> · <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a></p>
+      <p class="finding"><strong>Why test both?</strong> A model that always answers “the same” gets every conserving question right and misses every control. <button id="bias-example">InternVL-3.5-1B-MPO</button> came close to that pattern, scoring 96.39% when the quantity stayed the same and just 2.46% when it changed.</p>
       <div id="leaderboard" hidden>
         <div class="table-top">
           <h3>All model results</h3>
@@ -161,8 +210,101 @@
       </div>
     </section>
 
+    <section id="findings" class="wrap section">
+      <div class="kicker mono">03 / Findings</div>
+      <h2>What drives the errors?</h2>
+      <div class="studies">
+        <article>
+          <div>
+            <a class="paper-link" href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3 · When the images disappear <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3>Models often switch to “the same”</h3>
+            <div class="mini" id="transitions" hidden>
+              <div class="switch" role="group" aria-label="Visual input">
+                <button aria-pressed="true">Blank images</button><button aria-pressed="false">Text only</button>
+              </div>
+              <div id="matrix" aria-live="polite"></div>
+              <p>Rows give the original answer. Columns show the answer after removing visual information.</p>
+            </div>
+          </div>
+          <div>
+            <p>We took the same seven-frame questions and gave 62 models blank images or just the text. With blank images, <strong>71.5%</strong> of “more” answers and <strong>75.4%</strong> of “less” answers switched to “the same.” With text alone, the rates were 69.1% and 68.2%.</p>
+            <div class="refs"><a href="https://arxiv.org/html/2603.07109v2#S4.F3">Figure 3</a><a href="https://arxiv.org/html/2603.07109v2#A11">Appendix K</a></div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <a class="paper-link" href="https://arxiv.org/html/2603.07109v2#S4.SS4">§4.4 · Prompts and frames <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3>More frames rarely helped</h3>
+            <div class="mini" id="effects" hidden></div>
+          </div>
+          <div>
+            <p>Going from 3 to 16 frames brought no consistent gain. For number and length, step-by-step prompting hurt accuracy, while a cue about continuous motion helped. For volume and size, uniform sampling beat both human and model frame selection.</p>
+            <div class="refs"><a href="https://arxiv.org/html/2603.07109v2#S4.F4">Figure 4</a><a href="https://arxiv.org/html/2603.07109v2#A10">Caption controls</a><a href="https://arxiv.org/html/2603.07109v2#A13">Top 15 models</a></div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <a class="paper-link" href="https://arxiv.org/html/2603.07109v2#S4.SS5">§4.5 · Model size <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3>Size predicted change detection better than conservation</h3>
+            <div class="mini" id="scaling" hidden></div>
+          </div>
+          <div>
+            <p>With seven frames per question, log parameter count explained <strong>1.9%</strong> of the variation in accuracy when the quantity stayed the same. When the quantity changed, that figure rose to <strong>23.9%</strong>.</p>
+            <div class="refs"><a href="https://arxiv.org/html/2603.07109v2#S4.F5">Figure 5</a><a href="https://arxiv.org/html/2603.07109v2#A14">Cosmos Reason</a></div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <a class="paper-link" href="https://arxiv.org/html/2603.07109v2#S4.SS6">§4.6 · Other benchmarks <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3>Scores tracked nine other benchmarks</h3>
+            <div class="mini" id="benchmarks" hidden></div>
+          </div>
+          <div>
+            <p>Across models evaluated on both tests, Pearson correlations ranged from <strong>0.45</strong> for MLVU to <strong>0.86</strong> for NaturalBench. The overlap varied from 7 to 65 models, so each comparison draws on a different sample.</p>
+            <div class="refs"><a href="https://arxiv.org/html/2603.07109v2#S4.F6">Figure 6</a></div>
+          </div>
+        </article>
+        <article>
+          <div>
+            <a class="paper-link" href="https://arxiv.org/html/2603.07109v2#S4.SS7">§4.7 · Inside one model <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <h3>The model leaned on the first frame</h3>
+            <div class="mini" id="attention" hidden></div>
+          </div>
+          <div>
+            <p>When Qwen2.5-VL-7B-Instruct missed a real change and answered “the same,” it was more confident than when it detected the change. Its later layers also paid more attention to the first frame. Whether this pattern causes errors or extends to other models remains open.</p>
+            <div class="refs"><a href="https://arxiv.org/html/2603.07109v2#A15.F16">Confidence · Fig. 16</a><a href="https://arxiv.org/html/2603.07109v2#A15.F17">Attention · Fig. 17</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reproduce" class="wrap section">
+      <div class="kicker mono">04 / Data &amp; reproduction</div>
+      <div class="heading">
+        <h2>Check the results</h2>
+        <p>The benchmark dataset is awaiting release. You can already reproduce the summary statistics in <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a> using the published model scores in <a href="https://arxiv.org/html/2603.07109v2#A8">Appendix H</a>.</p>
+      </div>
+      <div class="recheck">
+        <div>
+          <h3>Recalculate in your browser</h3>
+          <p>Use all 112 model rows from Tables 5 and 6. The human baseline is excluded.</p>
+          <button id="calculate" class="btn primary" hidden>Run calculation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <output id="computed" for="calculate" aria-live="polite"></output>
+        </div>
+        <div>
+          <h3>Reproduce with Python</h3>
+          <p>Download the script and run <code>python3 reproduce.py</code> with Python 3.10 or later. It reads the paper’s tables directly from arXiv and requires no packages or model inference.</p>
+          <div class="resources">
+            <a href="reproduce.py" download>Download script ↓</a>
+            <a href="https://github.com/grow-ai-like-a-child/ConservationBench/blob/main/reproduce.py">View source <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <p class="note">These calculations use rounded scores. Rerunning the original model evaluations requires the benchmark inputs. See <a href="https://arxiv.org/html/2603.07109v2#A5">Appendix E</a> and <a href="https://arxiv.org/html/2603.07109v2#A6">Appendix F</a> for the inference and scoring procedures.</p>
+    </section>
+
     <section id="citation" class="wrap section">
-      <div class="kicker mono">03 / Citation</div>
+      <div class="kicker mono">05 / Citation</div>
       <div class="cite-heading">
         <h2>Cite the paper</h2>
         <div class="actions">
@@ -186,7 +328,7 @@
       <p class="note">Proceedings of the 43rd International Conference on Machine Learning, <a href="https://proceedings.mlr.press/v306/luo26n.html">PMLR 306</a>, pp. 82516–82544, 2026.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="https://github.com/grow-ai-like-a-child">Growing AI Like a Child <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><span>Dataset release pending</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap"><a href="https://github.com/grow-ai-like-a-child">Growing AI Like a Child <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a href="#reproduce">Data &amp; reproduction</a><a href="#top">Back to top ↑</a></footer>
 
   <dialog aria-label="Enlarged example frame">
     <form method="dialog"><button aria-label="Close frame"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
