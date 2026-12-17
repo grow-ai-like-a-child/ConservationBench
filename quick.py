@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 DATASET = "grow-ai-like-a-child/ConservationBench"
-REVISION = "2052ce6ef83da112ba8c40f55a494ebdc3920ef6"
+REVISION = "4d3436a0e1a9e8b5f6cc496fa4a3a175a30ac98d"
 
 
 def require(ok, message):
@@ -167,6 +167,15 @@ def infer(args, info, questions):
             out.flush()
 
 
+def download(root, *, videos=False, repo=DATASET, revision=REVISION):
+    from huggingface_hub import snapshot_download
+    paths = ["manifest.json", "quick/*"]
+    if videos:
+        paths.append("videos/*.mp4")
+    snapshot_download(repo_id=repo, repo_type="dataset", revision=revision,
+                      local_dir=str(root), allow_patterns=paths)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="action", required=True)
@@ -174,10 +183,10 @@ def main():
         p = cmds.add_parser(name)
         p.add_argument("--root", type=Path, default=Path("data"))
         if name in ("download", "validate"):
-            p.add_argument("--videos", action="store_true")
+            p.add_argument("--videos", action="store_true", help="Include the optional 384 MP4 files")
         if name == "download":
             p.add_argument("--repo", default=DATASET, help="Hugging Face dataset owner/name")
-            p.add_argument("--revision", help="Override the pinned dataset commit")
+            p.add_argument("--revision", default=REVISION, help="Override the pinned dataset commit")
         if name == "infer":
             a = p.add_mutually_exclusive_group(required=True)
             a.add_argument("--adapter", help="Python module:function")
@@ -190,13 +199,7 @@ def main():
             p.add_argument("predictions", type=Path)
     args = parser.parse_args()
     if args.action == "download":
-        from huggingface_hub import snapshot_download
-        source = dict(repo_id=args.repo, repo_type="dataset", local_dir=str(args.root))
-        snapshot_download(**source, revision=args.revision or REVISION,
-                          allow_patterns=["manifest.json", "quick/*"])
-        if args.videos:
-            snapshot_download(**source, revision=args.revision or "main", allow_patterns=["videos/*.mp4"])
-            require((args.root / "videos").is_dir(), "This dataset revision has no optional videos")
+        download(args.root, videos=args.videos, repo=args.repo, revision=args.revision)
     info, q, y, pairs = validate(args.root, media=args.action != "score", videos=getattr(args, "videos", False))
     if args.action == "score":
         pred = records(args.predictions)
@@ -206,7 +209,8 @@ def main():
     elif args.action == "infer":
         infer(args, info, select_pairs(q, pairs, args.limit_pairs))
     else:
-        print(f"{info['release']} validated. {len(q)} questions, {len(pairs)} pairs, {7*len(q)} frames.")
+        extra = f" {len(q)} videos." if args.videos else ""
+        print(f"{info['release']} validated. {len(q)} questions, {len(pairs)} pairs, {7*len(q)} frames.{extra}")
 
 
 if __name__ == "__main__":

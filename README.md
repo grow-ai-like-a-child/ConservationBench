@@ -51,9 +51,14 @@ python3 quick.py download
 python3 quick.py validate
 ```
 
-The downloader uses the [verified Quick snapshot](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/tree/2052ce6ef83da112ba8c40f55a494ebdc3920ef6) and writes to `data/` by default. Use `--root PATH` for a different directory. The evaluator reads the frame ZIP directly. A successful check prints `quick-7-uniform-v1 validated. 384 questions, 192 pairs, 2688 frames.`
+The downloader uses the [verified Quick snapshot](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/tree/4d3436a0e1a9e8b5f6cc496fa4a3a175a30ac98d) and writes to `data/` by default. Use `--root PATH` for a different directory. The evaluator reads the frame ZIP directly. A successful check prints `quick-7-uniform-v1 validated. 384 questions, 192 pairs, 2688 frames.`
 
-The optional full-length videos are uploading separately. All inputs needed for Quick are available now.
+To inspect motion or try your own sampling method, include the [full-length videos](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/tree/main/videos) (3.4 GiB extra). This checks each MP4 against the SHA-256 value recorded for its trial.
+
+```sh
+python3 quick.py download --videos
+python3 quick.py validate --videos
+```
 
 ### Run inference
 
@@ -139,7 +144,7 @@ The project illustrations are separate from the video frames. [AIhub interviewed
 
 ## Activity
 
-- 2026-12-18 — Released Quick v1 with uniform frames, optional full-length videos, inference adapters, scoring and offline tests.
+- 2026-12-18 — Released Quick v1 with uniform frames, optional full-length videos, inference adapters, scoring and offline tests. Pinned both downloads to the verified dataset snapshot.
 - 2026-12-16 — Initial project page with four paired examples, model results and citation tools.
 - 2026-12-16 — Added the illustration carousel, interactive results and diagnostics, linked findings, Hugging Face paper link and reproducible summary statistics.
 - 2026-12-17 — Updated Section 01 to show one sequence per question with three choices and feedback. Linked the AIhub interview from the homepage.

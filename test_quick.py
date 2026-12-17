@@ -55,6 +55,19 @@ class Tests(unittest.TestCase):
         bad = self.score(["A", "A or B", "C"])
         self.assertEqual((bad["invalid"], bad["missing"], bad["average"]), (1, 1, 25))
 
+    def test_download_scope(self):
+        calls = []
+        hub = SimpleNamespace(snapshot_download=lambda **kw: calls.append(kw))
+        with patch.dict("sys.modules", {"huggingface_hub": hub}):
+            quick.download(self.root)
+            quick.download(self.root, videos=True)
+        self.assertEqual(calls[0]["allow_patterns"], ["manifest.json", "quick/*"])
+        self.assertEqual(calls[1]["allow_patterns"], ["manifest.json", "quick/*", "videos/*.mp4"])
+        for call in calls:
+            self.assertEqual(call["repo_type"], "dataset")
+            self.assertEqual(call["repo_id"], "grow-ai-like-a-child/ConservationBench")
+            self.assertRegex(call["revision"], r"^[a-f0-9]{40}$")
+
     def test_pair_selection(self):
         self.assertEqual(list(quick.select_pairs(self.rows, self.pairs, 1)), ["1", "2"])
         self.assertEqual(quick.select_pairs(self.rows, self.pairs, None), self.rows)
