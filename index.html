@@ -73,8 +73,8 @@
           <button type="button" class="btn copy" data-copy><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span>Copy BibTeX</span></button>
         </div>
         <div class="resources">
-          <a href="https://huggingface.co/papers/2603.07109">Hugging Face Papers <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-          <a href="#reproduce">Data &amp; reproduction <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench">Hugging Face Dataset <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="#reproduce">Evaluation &amp; results <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://aihub.org/2026/10/05/interview-with-william-yijiang-li-vision-language-models-and-the-physical-world/" aria-label="AIhub interview with William Yijiang Li">AIhub interview <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
@@ -287,8 +287,26 @@
     <section id="reproduce" class="wrap section">
       <div class="kicker mono">04 / Data &amp; reproduction</div>
       <div class="heading">
-        <h2>Check the results</h2>
-        <p>The benchmark dataset is awaiting release. You can already reproduce the summary statistics in <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a> using the published model scores in <a href="https://arxiv.org/html/2603.07109v2#A8">Appendix H</a>.</p>
+        <h2>Run the benchmark</h2>
+        <p>Quick uses seven frames in chronological order and a direct question. Each pair tests whether a model can recognize both a change in appearance and a genuine change in quantity.</p>
+      </div>
+      <div class="recheck" id="quick">
+        <div>
+          <h3>ConservationBench Quick</h3>
+          <p>384 questions, 192 matched pairs and 2,688 frames. We sampled the clips again at uniform time intervals, including the first and last frames. Quick runs directly from the image archive.</p>
+          <div class="resources" id="dataset-access">
+            <a href="https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench">Get the dataset <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://github.com/grow-ai-like-a-child/ConservationBench#data-notes">Data notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h3>Evaluate a model</h3>
+          <p>Start with one pair or run all 384 questions. The evaluator checks each file, sends seven images and a prompt to your model, then scores individual questions and matched pairs.</p>
+          <div class="resources">
+            <a href="https://github.com/grow-ai-like-a-child/ConservationBench#quick-evaluation">Evaluation guide <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="quick.py" download>Download evaluator ↓</a>
+          </div>
+        </div>
       </div>
       <div class="recheck">
         <div>
@@ -306,7 +324,7 @@
           </div>
         </div>
       </div>
-      <p class="note">These calculations use rounded scores. Rerunning the original model evaluations requires the benchmark inputs. See <a href="https://arxiv.org/html/2603.07109v2#A5">Appendix E</a> and <a href="https://arxiv.org/html/2603.07109v2#A6">Appendix F</a> for the inference and scoring procedures.</p>
+      <p class="note">The two calculations above use the rounded scores in <a href="https://arxiv.org/html/2603.07109v2#A8">Appendix H</a> to reproduce the summary statistics in <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a>. The study used 60 configurations. Report Quick scores separately. See <a href="https://arxiv.org/html/2603.07109v2#A5">Appendix E</a> and <a href="https://arxiv.org/html/2603.07109v2#A6">Appendix F</a> for the original procedures.</p>
     </section>
 
     <section id="citation" class="wrap section">
@@ -331,7 +349,7 @@
   publisher = {PMLR},
   url       = {https://proceedings.mlr.press/v306/luo26n.html}
 }</code></pre>
-      <p class="note">Proceedings of the 43rd International Conference on Machine Learning, <a href="https://proceedings.mlr.press/v306/luo26n.html">PMLR 306</a>, pp. 82516–82544, 2026.</p>
+      <p class="note">Proceedings of the 43rd International Conference on Machine Learning, <a href="https://proceedings.mlr.press/v306/luo26n.html">PMLR 306</a>, pp. 82516–82544, 2026. <a href="https://huggingface.co/papers/2603.07109">Hugging Face Papers</a></p>
     </section>
   </main>
   <footer class="wrap"><a href="https://github.com/grow-ai-like-a-child">Growing AI Like a Child <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a href="#reproduce">Data &amp; reproduction</a><a href="#top">Back to top ↑</a></footer>

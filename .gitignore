@@ -1,0 +1,8 @@
+# Local evaluation inputs and outputs
+/data/
+*.jsonl
+*.mp4
+*.zip
+__pycache__/
+.venv/
+.DS_Store
