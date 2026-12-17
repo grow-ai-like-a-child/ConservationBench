@@ -13,10 +13,10 @@
   <meta property="og:url" content="https://grow-ai-like-a-child.github.io/ConservationBench/">
   <link rel="canonical" href="https://grow-ai-like-a-child.github.io/ConservationBench/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261217">
   <link rel="stylesheet" href="charts.css">
   <script defer src="results.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=20261217"></script>
   <script defer src="charts.js"></script>
 </head>
 <body id="top">
@@ -75,6 +75,7 @@
         <div class="resources">
           <a href="https://huggingface.co/papers/2603.07109">Hugging Face Papers <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           <a href="#reproduce">Data &amp; reproduction <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://aihub.org/2026/10/05/interview-with-william-yijiang-li-vision-language-models-and-the-physical-world/" aria-label="AIhub interview with William Yijiang Li">AIhub interview <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
       <div class="gallery" role="group" aria-roledescription="carousel" aria-label="Four conservation tasks">
@@ -108,7 +109,7 @@
       <div class="kicker mono">01 / The benchmark</div>
       <div class="heading">
         <h2>What stays the same?</h2>
-        <p>Pour water into a narrower glass and the level rises. Did the amount change? We paired each of 192 transformations with a control in which the quantity really did change.</p>
+        <p>We paired each of 192 transformations with a control in which the quantity changed. Try both examples for each property, one sequence at a time.</p>
       </div>
       <noscript>Enable JavaScript for interactive examples and results, or <a href="https://arxiv.org/pdf/2603.07109">see Figure 1 and Tables 5–6 in the paper</a>.</noscript>
       <div id="quiz" hidden>
@@ -118,13 +119,18 @@
           <button data-domain="length" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#length"/></svg> Length</button>
           <button data-domain="size" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#size"/></svg> Size</button>
         </div>
-        <h3 id="question"></h3>
-        <div id="sequences" role="group" aria-labelledby="question"></div>
+        <div id="frames" role="group" aria-label="Three frames in chronological order"></div>
+        <h3 id="question" tabindex="-1"></h3>
+        <div id="choices" role="group" aria-labelledby="question"></div>
         <div class="reply">
           <p role="status" id="feedback"></p>
-          <button class="text-link" id="next">Next pair <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="question-nav" role="group" aria-label="Browse questions">
+            <button class="text-link" id="previous" aria-label="Previous question"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="progress"></span>
+            <button class="text-link" id="next" aria-label="Next question">Next <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
         </div>
-        <p class="note">Examples adapted from <a href="https://arxiv.org/pdf/2603.07109#page=2">Figure 1</a>. Select a frame to enlarge it. The study presented one sequence at a time with three answer choices.</p>
+        <p class="note">These examples use the benchmark’s <a href="https://arxiv.org/html/2603.07109v2#S3.SS3">direct questions</a> and answer choices with frames from <a href="https://arxiv.org/html/2603.07109v2#S1.F1">Figure 1</a>. Select any frame to enlarge it.</p>
       </div>
       <details class="protocol">
         <summary>How the study produced 23,040 questions <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>

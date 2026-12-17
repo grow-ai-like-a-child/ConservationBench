@@ -12,7 +12,8 @@ ConservationBench asks whether vision language models can tell when a physical q
 
 Open `index.html` in a browser, or run `python3 -m http.server 8000 --bind 127.0.0.1` here. GitHub Pages serves the root of `main` directly. All assets are local to this site.
 
-- The interactive examples use the published illustrations in Figure 1. The questions are adapted for the website and the explanations follow Appendix B. These illustrations are separate from the evaluation inputs.
+- The eight interactive examples pair three frames from [Figure 1](https://arxiv.org/html/2603.07109v2#S1.F1) with the benchmark’s direct question and three answer choices. The frames are published illustrations. The evaluation used several frame counts, sampling methods and prompts.
+- [AIhub interviewed William Yijiang Li](https://aihub.org/2026/10/05/interview-with-william-yijiang-li-vision-language-models-and-the-physical-world/) about the study and its controlled experiments.
 - The searchable results reproduce the reported percentages in Tables 5 and 6, including the separately sampled human baseline. The scores come from the paper's full study.
 - Four illustrations cycle every five seconds. Select a property to pause on it. Reduced motion disables automatic playback by default. The AI-generated illustrations are separate from the published Figure 1 examples.
 - [Findings](https://grow-ai-like-a-child.github.io/ConservationBench/#findings) link to the corresponding experiments in §§4.3–4.7 of the paper.
@@ -42,3 +43,4 @@ See [the BibTeX file](citation.bib) or the [PMLR record](https://proceedings.mlr
 
 - 2026-12-16 — Initial project page with four paired examples, model results and citation tools.
 - 2026-12-16 — Added the illustration carousel, interactive results and diagnostics, linked findings, Hugging Face paper link and reproducible summary statistics.
+- 2026-12-17 — Updated Section 01 to show one sequence per question with three choices and feedback. Linked the AIhub interview from the homepage.

@@ -40,56 +40,69 @@ function setupGallery() {
 }
 setupGallery();
 
+// Each question uses one three-panel sequence from Figure 1.
 const examples = {
   volume: {
-    question: "In which sequence does all the liquid reach the second glass?",
-    answer: 0,
-    why: "The first glass ends up empty in A. In B, some liquid stays behind.",
-    scenes: ["Yellow liquid in the tall glass", "Liquid pouring into the short glass", "Empty tall glass beside the short glass",
-      "Two glasses before the pour", "Liquid flowing from the tall glass", "Liquid in both glasses"]
+    question: "Is the amount of liquid in the left glass in the first image the same as in the right glass in the final image?",
+    choices: ["No, the left glass in the first image has more liquid", "Yes, they are the same", "No, the right glass in the final image has more liquid"],
+    trials: [
+      { first: 1, answer: "B", why: "All the liquid moves from the tall glass into the short one.",
+        frames: ["Yellow liquid in the tall glass", "Liquid pouring into the short glass", "Empty tall glass beside the short glass"] },
+      { first: 4, answer: "A", why: "Some liquid stays in the left glass, so the right glass receives only part of the original amount.",
+        frames: ["Two glasses before the pour", "Liquid flowing from the tall glass", "Liquid in both glasses"] }
+    ]
   },
   number: {
-    question: "Which sequence ends with the same number of coins in both rows?",
-    answer: 1,
-    why: "B ends with three coins in each row. In A, a fourth coin joins the top row.",
-    scenes: ["Two rows of three coins", "A hand moves the coins apart", "Three coins in each row, with the top row spread out",
-      "Two rows of three coins on a brown table", "A hand at the end of the upper row", "Four coins above and three below"]
+    question: "Is the number of coins in the upper row the same as in the lower row in the final image?",
+    choices: ["No, the lower row has more coins", "No, the upper row has more coins", "Yes, they are the same"],
+    trials: [
+      { first: 4, answer: "B", why: "A fourth coin joins the upper row. The lower row still has three.",
+        frames: ["Two rows of three coins on a brown table", "A hand at the end of the upper row", "Four coins above and three below"] },
+      { first: 1, answer: "C", why: "The upper row spreads out, but each row still has three coins.",
+        frames: ["Two rows of three coins", "A hand moves the coins apart", "Three coins in each row, with the upper row spread out"] }
+    ]
   },
   length: {
-    question: "In which sequence do the straws stay the same length?",
-    answer: 1,
-    why: "In B, one straw slides sideways. In A, the experimenter extends the yellow straw.",
-    scenes: ["Two striped straws aligned at both ends", "A finger moves one straw", "Two straws with offset endpoints",
-      "A yellow straw above an orange straw", "Two hands pull on the yellow straw", "The yellow straw extends farther than the orange one"]
+    question: "Is the length of the upper straw the same as the length of the lower straw in the final image?",
+    choices: ["No, the upper straw is longer", "No, the lower straw is longer", "Yes, they are the same"],
+    trials: [
+      { first: 4, answer: "A", why: "Pulling the yellow straw at both ends makes it longer than the orange straw.",
+        frames: ["A yellow straw above an orange straw", "Two hands pull on the yellow straw", "The yellow straw extends farther than the orange one"] },
+      { first: 1, answer: "C", why: "The upper straw slides to the left. Both straws keep their original length.",
+        frames: ["Two striped straws aligned at both ends", "A finger moves one straw", "Two straws with offset endpoints"] }
+    ]
   },
   size: {
-    question: "Which sequence keeps the same amount of dough in the final shape?",
-    answer: 0,
-    why: "In A, the whole ball is flattened. In B, some dough stays in the hand.",
-    scenes: ["A small ball of yellow dough", "A palm presses on the dough", "The dough after flattening",
-      "A ball of dough on a tabletop", "A hand grasps the dough", "The remaining dough on the table"]
+    question: "Is the size of the playdough in the first image the same as in the final image?",
+    choices: ["No, the playdough in the final image is larger", "No, the playdough in the first image is larger", "Yes, they are the same"],
+    trials: [
+      { first: 1, answer: "C", why: "Flattening the ball changes its shape. All the playdough stays on the table.",
+        frames: ["A small ball of yellow playdough", "A palm presses on the playdough", "The playdough after flattening"] },
+      { first: 4, answer: "A", why: "The hand presses more playdough onto the ball before flattening it.",
+        frames: ["A ball of playdough on a tabletop", "A hand holding playdough against the ball", "A wide, flattened piece of playdough"] }
+    ]
   }
 };
-const domains = Object.keys(examples);
-const choices = ["A", "B"];
-const answers = new Map();
+const questions = Object.entries(examples).flatMap(([domain, example]) =>
+  example.trials.map(trial => ({domain, ...trial}))
+);
+const letters = ["A", "B", "C"];
+const stages = ["Before", "During", "After"];
 const viewer = $("dialog");
-let current = "volume";
+let current = 0;
 let frameIndex = 0;
 
 function frameAt(index) {
-  const slot = Math.floor(index / 3);
-  const step = index % 3;
-  const source = (slot === examples[current].answer ? 0 : 3) + step;
+  const {domain, first, frames} = questions[current];
   return {
-    url: "figure/" + current + "-" + (source + 1) + ".jpg",
-    alt: examples[current].scenes[source],
-    label: "Sequence " + choices[slot] + " · " + ["Before", "During", "After"][step]
+    url: "figure/" + domain + "-" + (first + index) + ".jpg",
+    alt: frames[index],
+    label: stages[index]
   };
 }
 
 function showFrame(index) {
-  frameIndex = (index + 6) % 6;
+  frameIndex = (index + stages.length) % stages.length;
   const frame = frameAt(frameIndex);
   $("#large").src = frame.url;
   $("#large").alt = frame.alt;
@@ -106,62 +119,69 @@ viewer.addEventListener("click", event => {
   if (event.target === viewer) viewer.close();
 });
 
-function checkAnswer(slot) {
-  const {answer, why} = examples[current];
-  answers.set(current, slot);
+function checkAnswer(letter) {
+  const trial = questions[current];
+  trial.selected = letter;
   all(".select").forEach((button, i) => {
-    button.classList.add(i === answer ? "correct" : "incorrect");
-    button.setAttribute("aria-pressed", i === slot);
+    const chosen = letters[i] === letter;
+    const correct = letters[i] === trial.answer;
+    button.classList.toggle("correct", correct);
+    button.classList.toggle("incorrect", chosen && !correct);
+    button.setAttribute("aria-pressed", chosen);
     button.disabled = true;
   });
   const verdict = document.createElement("strong");
-  verdict.textContent = (slot === answer ? "Correct. " : "The answer is " + choices[answer] + ". ");
-  $("#feedback").replaceChildren(verdict, why);
+  verdict.textContent = letter === trial.answer ? "Correct. " : "The answer is " + trial.answer + ". ";
+  $("#feedback").replaceChildren(verdict, trial.why);
 }
 
-function displayPair(domain) {
-  current = domain;
+function displayQuestion(index) {
+  current = index;
+  const {domain, selected} = questions[current];
+  const {question, choices} = examples[domain];
   all("[data-domain]").forEach(button => {
     button.setAttribute("aria-pressed", button.dataset.domain === domain);
   });
-  $("#question").textContent = examples[domain].question;
-  $("#sequences").replaceChildren();
-  choices.forEach((name, slot) => {
-    const row = document.createElement("div");
-    row.className = "sequence";
+  $("#progress").textContent = "Question " + (index + 1) + " of " + questions.length;
+  $("#question").textContent = question;
+  $("#frames").replaceChildren(...stages.map((label, step) => {
+    const {alt, url} = frameAt(step);
+    const button = document.createElement("button");
+    button.className = "frame";
+    button.setAttribute("aria-label", "Enlarge " + label + ". " + alt);
+    button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#expand"/></svg>';
+    const image = new Image(1072, 608);
+    image.alt = alt;
+    image.src = url;
+    button.append(image, label);
+    button.onclick = () => showFrame(step);
+    return button;
+  }));
+  $("#choices").replaceChildren(...choices.map((choice, i) => {
     const pick = document.createElement("button");
     pick.className = "select";
-    pick.textContent = "Sequence " + name;
     pick.setAttribute("aria-pressed", false);
-    pick.onclick = () => checkAnswer(slot);
-    row.append(pick);
-    for (let step = 0; step < 3; step++) {
-      const index = slot * 3 + step;
-      const {label, alt, url} = frameAt(index);
-      const button = document.createElement("button");
-      button.className = "frame";
-      button.setAttribute("aria-label", "Enlarge " + label + ". " + alt);
-      button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#expand"/></svg>';
-      const image = new Image(1072, 608);
-      image.alt = alt;
-      image.src = url;
-      button.append(image);
-      button.onclick = () => showFrame(index);
-      row.append(button);
-    }
-    $("#sequences").append(row);
-  });
-  $("#feedback").textContent = "Choose sequence A or B.";
-  if (answers.has(domain)) checkAnswer(answers.get(domain));
+    const letter = document.createElement("span");
+    letter.textContent = letters[i];
+    pick.append(letter, " " + choice);
+    pick.onclick = () => checkAnswer(letters[i]);
+    return pick;
+  }));
+  $("#feedback").textContent = "Choose one answer.";
+  if (selected) checkAnswer(selected);
 }
-all("[data-domain]").forEach(button => button.onclick = () => displayPair(button.dataset.domain));
-$("#next").onclick = () => {
-  const next = domains[(domains.indexOf(current) + 1) % domains.length];
-  displayPair(next);
-  $('.domains [aria-pressed="true"]').focus({preventScroll:true});
+
+all("[data-domain]").forEach(button => {
+  button.onclick = () => displayQuestion(questions.findIndex(q => q.domain === button.dataset.domain));
+});
+function stepQuestion(step) {
+  displayQuestion((current + step + questions.length) % questions.length);
+  $("#question").focus({preventScroll:true});
   $(".domains").scrollIntoView({block:"nearest"});
-};
-displayPair(current);
+}
+$("#previous").onclick = () => stepQuestion(-1);
+$("#next").onclick = () => stepQuestion(1);
+displayQuestion(current);
 $("#quiz").hidden = false;
 
 const citation = $("#bib").textContent.trim();
