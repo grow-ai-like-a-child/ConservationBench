@@ -1,5 +1,6 @@
 # Local evaluation inputs and outputs
 /data/
+/leaderboard.csv
 *.jsonl
 *.mp4
 *.zip

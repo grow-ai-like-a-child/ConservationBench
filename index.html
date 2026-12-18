@@ -309,23 +309,40 @@
           </div>
         </div>
       </div>
+      <div class="recheck" id="paper-replay">
+        <div>
+          <h3>Rebuild the leaderboard</h3>
+          <p>Extract either archive and run <code>python3 aggregate.py</code> with Python 3.10+. Both include the scores and scripts for all 112 models. The full results also include the archived responses.</p>
+          <div class="resources">
+            <a href="https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/resolve/7ed249ce85d19e6c52f6c34a724a46c637110f01/paper-results-112.zip?download=true">Score bundle ↓</a>
+            <a href="https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/resolve/7ed249ce85d19e6c52f6c34a724a46c637110f01/per-item-infer-results-all-models.zip?download=true">Full results ↓</a>
+          </div>
+        </div>
+        <div>
+          <h3>Verify the 448 scores</h3>
+          <p>Run <code>python3 reproduce.py --leaderboard leaderboard.csv</code> to check every model name, rank and percentage against the paper. The human baseline is separate.</p>
+          <div class="resources">
+            <a href="https://github.com/grow-ai-like-a-child/ConservationBench#paper-results">Reproduction guide <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://arxiv.org/html/2603.07109v2#A8">Paper tables <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+      </div>
       <div class="recheck">
         <div>
           <h3>Recalculate in your browser</h3>
-          <p>Use all 112 model rows from Tables 5 and 6. The human baseline is excluded.</p>
+          <p>Use the 112 model rows from Tables 5 and 6 to check the summary statistics in <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a>. The calculation excludes the human baseline.</p>
           <button id="calculate" class="btn primary" hidden>Run calculation <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           <output id="computed" for="calculate" aria-live="polite"></output>
         </div>
         <div>
-          <h3>Reproduce with Python</h3>
-          <p>Download the script and run <code>python3 reproduce.py</code> with Python 3.10 or later. It reads the paper’s tables directly from arXiv and requires no packages or model inference.</p>
+          <h3>Compare the protocols</h3>
+          <p>The published averages cover 60 combinations of frame count, sampling and prompt. Quick tests one combination on resampled frames. Report its scores separately.</p>
           <div class="resources">
-            <a href="reproduce.py" download>Download script ↓</a>
-            <a href="https://github.com/grow-ai-like-a-child/ConservationBench/blob/main/reproduce.py">View source <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://arxiv.org/html/2603.07109v2#A5">Inference procedure <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://arxiv.org/html/2603.07109v2#A6">Scoring procedure <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
       </div>
-      <p class="note">The two calculations above use the rounded scores in <a href="https://arxiv.org/html/2603.07109v2#A8">Appendix H</a> to reproduce the summary statistics in <a href="https://arxiv.org/html/2603.07109v2#S4.SS3">§4.3</a>. The study used 60 configurations. Report Quick scores separately. See <a href="https://arxiv.org/html/2603.07109v2#A5">Appendix E</a> and <a href="https://arxiv.org/html/2603.07109v2#A6">Appendix F</a> for the original procedures.</p>
     </section>
 
     <section id="citation" class="wrap section">

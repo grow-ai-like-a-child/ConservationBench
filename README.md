@@ -35,7 +35,7 @@ When a liquid moves into a shorter glass, did the amount change? A model that al
 
 The paper evaluated **112 models** on 23,040 trials. Each of the 384 video IDs appears in 60 configurations spanning five frame counts, three sampling methods and four prompts. Quick uses one configuration.
 
-> **Quick v1** · [Get the data](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench) · [Check the data notes](#data-notes) · [Reproduce the paper tables](#paper-results)
+> [Evaluate a new model on Quick](#quick-evaluation) · [Rebuild the 112-model leaderboard](#paper-results) · [Check the data notes](#data-notes)
 
 ## Quick evaluation
 
@@ -96,6 +96,32 @@ The [dataset card](https://huggingface.co/datasets/grow-ai-like-a-child/Conserva
 
 ## Paper results
 
+### Rebuild the leaderboard
+
+With Python 3.10 or later, run the two commands below from the repository root. This checkout includes the [score matrix](scores.csv.gz) and the original [aggregation script](aggregate.py) from [HF PR #2](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/discussions/2). Both commands use only the Python standard library.
+
+You can also download either standalone archive from Hugging Face and run the same commands in the extracted folder.
+
+| Download | Contents |
+| --- | --- |
+| [Score bundle · 2.1 MiB](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/resolve/7ed249ce85d19e6c52f6c34a724a46c637110f01/paper-results-112.zip?download=true) | Both scripts, model names, trial metadata, decisions, scores and the reference leaderboard |
+| [Full results · 34.7 MiB](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/resolve/7ed249ce85d19e6c52f6c34a724a46c637110f01/per-item-infer-results-all-models.zip?download=true) | Everything in the score bundle, plus the archived responses and coverage report for 112 models |
+
+```sh
+python3 aggregate.py
+python3 reproduce.py --leaderboard leaderboard.csv
+```
+
+The first command works offline. It reads `scores.csv.gz` next to the script and writes `leaderboard.csv` in the same directory. The second compares all 112 ranks, model names and 448 percentages with [Tables 5 and 6](https://arxiv.org/html/2603.07109v2#A8). Append a local arXiv v2 HTML path to the second command to check offline. The human baseline is separate.
+
+**Data version.** The earlier [111-model export](https://huggingface.co/datasets/grow-ai-like-a-child/ConservationBench/tree/5387a37bd82f4bcf3f01f821633e2baa1dc83922) does not reproduce all paper rows. The aligned scores restore Qwen-3-VL-32B-Thinking and use the archived final decisions for Ovis1.6-Gemma2-9B, InternVL-3.5-30B-A3B-MPO, R1-Onevision-7B and llama3-llava-next-8b-hf. The response archive also corrects the file mapping for llava-v1.6-mistral-7b-hf. The script itself is unchanged.
+
+Both archives include `models.csv`, which maps each score column to a model. Of 2,580,480 trial positions, 2,580,448 have recorded decisions and 32 are blank. Keep all 23,040 rows in order. Trial *t* pairs with trial *t* + 11,520. A blank excludes a trial from its condition and its pair from strict accuracy. An invalid answer counts as incorrect. These are historical decisions, including the original key for trial 16139. [Quick](#quick-evaluation) uses a new sampling pass and its own scoring rules.
+
+Run `python3 -m unittest discover` in the repository to check both the paper results and Quick offline.
+
+### Published summary
+
 | Reference | Conserving | Control | Average | Strict |
 | --- | ---: | ---: | ---: | ---: |
 | Human baseline | 98.55 | 98.15 | 98.35 | 96.72 |
@@ -108,7 +134,7 @@ Percentages from [Tables 5–6](https://arxiv.org/html/2603.07109v2#A8). The hum
 python3 reproduce.py
 ```
 
-This standard-library script checks all 113 rows against `results.js` and recomputes the paper's summary statistics. To work offline, pass a saved arXiv v2 HTML page as its first argument. Across the 112 model rows, 82 scored below 10% on matched pairs.
+With no arguments, this script reads the published tables from arXiv and checks all 113 rows against `results.js` in the repository. Across the 112 model rows, 82 scored below 10% on matched pairs.
 
 ## Website and code
 
@@ -117,7 +143,8 @@ This repository contains both the evaluator and the project website. GitHub Page
 | File | Purpose |
 | --- | --- |
 | [quick.py](quick.py) · [tests](test_quick.py) | Download, validation, model adapters and scoring |
-| [reproduce.py](reproduce.py) · [results.js](results.js) | Published paper tables and checks |
+| [aggregate.py](aggregate.py) · [tests](test_aggregate.py) | Original aggregation code for the 23,040-trial score matrix |
+| [reproduce.py](reproduce.py) · [results.js](results.js) | Paper table checks and optional CSV comparison |
 | [index.html](index.html) · [site.js](site.js) · [charts.js](charts.js) | Interactive examples, rankings and SVG plots |
 
 The project illustrations are separate from the video frames. [AIhub interviewed William Yijiang Li](https://aihub.org/2026/10/05/interview-with-william-yijiang-li-vision-language-models-and-the-physical-world/) about the controlled experiments.
@@ -144,6 +171,7 @@ The project illustrations are separate from the video frames. [AIhub interviewed
 
 ## Activity
 
+- 2026-12-18 — v1.1.0 includes the scores for 112 models, the original PR #2 aggregation script and a check of all 448 percentages against the paper. Linked both standalone archives.
 - 2026-12-18 — Released Quick v1 with uniform frames, optional full-length videos, inference adapters, scoring and offline tests. Pinned both downloads to the verified dataset snapshot.
 - 2026-12-16 — Initial project page with four paired examples, model results and citation tools.
 - 2026-12-16 — Added the illustration carousel, interactive results and diagnostics, linked findings, Hugging Face paper link and reproducible summary statistics.

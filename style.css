@@ -162,6 +162,7 @@ th[aria-sort=ascending] span::after { content:'↑' }
 .refs { margin-top:11px; gap:6px 18px }
 .recheck p { margin:10px 0 21px }
 .recheck code { background:#eeede9; border-radius:3px; padding:3px 5px; white-space:nowrap }
+#paper-replay code { white-space:normal; overflow-wrap:anywhere }
 #computed:not(:empty) { display:block; margin-top:17px; color:var(--ink); font-variant-numeric:tabular-nums; white-space:pre-line; border-left:2px solid var(--blue); padding-left:16px }
 .cite-heading { margin-bottom:26px }
 .cite-heading .actions { gap:21px }
